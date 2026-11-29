@@ -19,3 +19,9 @@ This log records **one pull request and nine code reviews performed and publishe
 | Review: dgilland/pydash #515 | [Published review](https://github.com/dgilland/pydash/pull/515#pullrequestreview-6167626716) |
 | Review: grantjenks/python-sortedcontainers #271 | [Published review](https://github.com/grantjenks/python-sortedcontainers/pull/271#pullrequestreview-6167627727) |
 
+## Pydash: bounded suffix matching
+
+[PR #516](https://github.com/dgilland/pydash/pull/516) avoids copying a string prefix just to check its suffix. Exact built-in strings use the native end bound. String subclasses keep the previous slicing path, preserving their custom protocols and conversion order.
+
+The change includes boundary and index-protocol tests, an Unreleased changelog entry, and contributor credit. It changes no public signature or dependency. The PR was published on December 3 and is anchored to commit 86f065586a3cebf51126583b719b15b2b3b64565.
+
