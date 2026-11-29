@@ -25,3 +25,13 @@ This log records **one pull request and nine code reviews performed and publishe
 
 The change includes boundary and index-protocol tests, an Unreleased changelog entry, and contributor credit. It changes no public signature or dependency. The PR was published on December 3 and is anchored to commit 86f065586a3cebf51126583b719b15b2b3b64565.
 
+## Validation evidence
+
+- The default runtime unit/doctest suite passed **3,990 tests** with **100% statement coverage** on CPython 3.13.13. Optional mypy snapshots were excluded as in the project's default runtime task.
+- Changed-file Ruff lint and formatting checks passed.
+- Independent review ran **801 focused tests** and **1,636 compatibility checks** on each supported CPython 3.10–3.14 version.
+- A separate oracle passed **11,873 boundary and protocol controls** on each of CPython 3.13 and 3.14.
+- In the measured bounded ASCII/Unicode examples, peak temporary traced allocation fell from roughly **1–4 MiB** to **0–64 bytes**. An interleaved local benchmark measured a bounded 1 MiB call at roughly **24.5 microseconds before and 0.25 microseconds after**. These are synthetic local measurements.
+
+Verification covered immutable selected source and test files. No repositories were cloned. At the December 3 publication check, [GitHub CI](https://github.com/dgilland/pydash/actions/runs/47082931310) awaited maintainer approval; no hosted CI pass or merge is claimed.
+
