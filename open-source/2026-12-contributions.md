@@ -45,3 +45,13 @@ Base 931 passed/5 skipped and head 932 passed/5 skipped. Targeted classes ran 3 
 
 Scope: Checked documented integer r and order/one-shot semantics on one CPython build. Allocation figures are from a fixed synthetic input. A float larger than the pool silently returns [] at head, where base raised TypeError. The stub specifies r: int, so this out-of-contract observation remains in local evidence. Existing discussion requests real production examples for AI-identified issues. No production claim or new issue is part of this review.
 
+## Review: more-itertools/more-itertools #1361
+
+[Speed up locate() with window_size](https://github.com/more-itertools/more-itertools/pull/1361#pullrequestreview-6167619672)
+
+Published on December 3, 2026 (2026-12-03T10:08:19Z). Reviewed commit: 943a0c9a8521a79ad779e935abd8d17652d9db4a.
+
+Base 931 passed/5 skipped and head 932 passed/5 skipped. Targeted classes ran 6 and 7 tests. Both matched 9,837 finite slicing oracles, identical infinite-consumption and predicate traces, and short-input identity checks. The single-machine benchmark measured lower median CPU time for the three full-window workloads.
+
+Scope: The new draft emphasizes streaming side effects, exception propagation and a separate CPU-time microbenchmark. An existing public comment already covers exhaustive finite argument parity. Benchmark timings cover one predicate, one interpreter, one machine and the specified widths. The extra finite probe also checked ordinary public inputs against a slicing oracle.
+
