@@ -55,3 +55,13 @@ Base 931 passed/5 skipped and head 932 passed/5 skipped. Targeted classes ran 6 
 
 Scope: The new draft emphasizes streaming side effects, exception propagation and a separate CPU-time microbenchmark. An existing public comment already covers exhaustive finite argument parity. Benchmark timings cover one predicate, one interpreter, one machine and the specified widths. The extra finite probe also checked ordinary public inputs against a slicing oracle.
 
+## Review: more-itertools/more-itertools #1373
+
+[Match tuple identity semantics in combination_index](https://github.com/more-itertools/more-itertools/pull/1373#pullrequestreview-6167620893)
+
+Published on December 3, 2026 (2026-12-03T10:08:24Z). Reviewed commit: c63e0f0db6b852af30bf6692d9e2d37a309bacd2.
+
+Base 932 passed/5 skipped and head 933 passed/5 skipped. Targeted classes ran 8 and 9 tests. The 30,940-case tuple oracle had 2,320 base mismatches and zero head mismatches. Base raised InvalidOperation for a shared signaling Decimal NaN, and head returned the oracle index 0.
+
+Scope: Checked one-shot finite pools and targets including repeated, distinct-equal, quiet NaN and signaling Decimal NaN values on one CPython build. The change and review scope are combination_index only.
+
