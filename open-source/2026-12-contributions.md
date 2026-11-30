@@ -35,3 +35,13 @@ The change includes boundary and index-protocol tests, an Unreleased changelog e
 
 Verification covered immutable selected source and test files. No repositories were cloned. At the December 3 publication check, [GitHub CI](https://github.com/dgilland/pydash/actions/runs/47082931310) awaited maintainer approval; no hosted CI pass or merge is claimed.
 
+## Review: more-itertools/more-itertools #1351
+
+[Avoid allocating impossible distinct combinations](https://github.com/more-itertools/more-itertools/pull/1351#pullrequestreview-6167618445)
+
+Published on December 3, 2026 (2026-12-03T10:08:15Z). Reviewed commit: c181ea2e69a292a23ff0783d3a974964fded50ee.
+
+Base 931 passed/5 skipped and head 932 passed/5 skipped. Targeted classes ran 3 and 4 tests. Both matched 34,444 finite oracles and the same lazy source traces. Head removed the base MemoryError and OverflowError for integer sizes sys.maxsize and sys.maxsize + 1.
+
+Scope: Checked documented integer r and order/one-shot semantics on one CPython build. Allocation figures are from a fixed synthetic input. A float larger than the pool silently returns [] at head, where base raised TypeError. The stub specifies r: int, so this out-of-contract observation remains in local evidence. Existing discussion requests real production examples for AI-identified issues. No production claim or new issue is part of this review.
+
