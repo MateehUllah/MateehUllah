@@ -85,3 +85,13 @@ Published on December 3, 2026 (2026-12-03T10:08:33Z). Reviewed commit: b679c2a55
 
 Scope: Reviewed the implementation, tests, news fragment, linked issue #263, and all available PR discussion. Open external PR by `Aschenbath` on a public repository with MIT licensing declared in its pinned `pyproject.toml`. Tests ran on macOS arm64, CPython 3.13.13, pytest 9.2.0, appdirs 1.4.4, and more-itertools 11.2.1. The repository tox workflow also configures style, typing, metadata, and coverage checks. This review exercised the pytest suite and independent filesystem tests.
 
+## Review: dgilland/pydash #511
+
+[Preserve exact multiples in to_number at negative precision](https://github.com/dgilland/pydash/pull/511#pullrequestreview-6167624714)
+
+Published on December 3, 2026 (2026-12-03T10:08:38Z). Reviewed commit: 295a9e15547a016e27e6c7430a4350d657f2035e.
+
+1,058 exact-decimal-place cases and 63 chained cases pass on head, with 296 and 21 differences on base respectively. Eight compatibility controls pass on both revisions. Head suite passed 3,959 tests with 100% statement coverage after an unchanged debounce timing test failed once.
+
+Scope: Independent read-only review of immutable base/head blobs, added tests, public reviews and comments. CPython 3.13.13 macOS arm64, pytest 9.2.0, coverage 7.18.0, typing_extensions 4.15.0. Default unit and doctest targets with project exclusions. Other Python versions, mypy snapshots, lint, packaging and documentation builds outside scope. Initial PYTHONPATH-only suite attempts lost typing_extensions in subprocesses. Final suites used a private venv with dependency loaded via .pth. The investigation used read-only access before publication.
+
