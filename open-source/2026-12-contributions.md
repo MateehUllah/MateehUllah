@@ -65,3 +65,13 @@ Base 932 passed/5 skipped and head 933 passed/5 skipped. Targeted classes ran 8 
 
 Scope: Checked one-shot finite pools and targets including repeated, distinct-equal, quiet NaN and signaling Decimal NaN values on one CPython build. The change and review scope are combination_index only.
 
+## Review: more-itertools/more-itertools #1387
+
+[Clarify stagger() end conditions for non-default offsets](https://github.com/more-itertools/more-itertools/pull/1387#pullrequestreview-6167621950)
+
+Published on December 3, 2026 (2026-12-03T10:08:28Z). Reviewed commit: aef7eda4995a3485dda5d508360db8eef56a5d0f.
+
+936 unit tests passed and five skipped. 160 doctests passed and five skipped. All 39,214 finite-input cases per revision matched a row-count and index oracle. In 27,720 of those cases, a nonempty input emitted a last row with the last input value at the extreme offset. Both modes can emit fill-only rows for empty input.
+
+Scope: Reviewed the docstring diff, `stagger()` and `zip_offset()` implementations, tests, all available PR discussion, linked issue #1357, and competing open PR #1360. Open external PR by `sohams5002` on the public MIT repository. Tests ran on macOS arm64, CPython 3.13.13, and pytest 9.2.0, using more-itertools 11.2.1 from the pinned revisions.
+
