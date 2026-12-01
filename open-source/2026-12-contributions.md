@@ -75,3 +75,13 @@ Published on December 3, 2026 (2026-12-03T10:08:28Z). Reviewed commit: aef7eda49
 
 Scope: Reviewed the docstring diff, `stagger()` and `zip_offset()` implementations, tests, all available PR discussion, linked issue #1357, and competing open PR #1360. Open external PR by `sohams5002` on the public MIT repository. Tests ran on macOS arm64, CPython 3.13.13, and pytest 9.2.0, using more-itertools 11.2.1 from the pinned revisions.
 
+## Review: jaraco/path #282
+
+[Replace existing destinations when merging symbolic links](https://github.com/jaraco/path/pull/282#pullrequestreview-6167623334)
+
+Published on December 3, 2026 (2026-12-03T10:08:33Z). Reviewed commit: b679c2a558cc259594a3548030315079242935d9.
+
+147 tests passed and one skipped, including all 11 merge-tree tests. Six filesystem copy cases and four injected error cases behaved as expected on each revision. A separate macOS ACL reproduction preserved the existing file at base and deleted it at head before raising `PermissionError`.
+
+Scope: Reviewed the implementation, tests, news fragment, linked issue #263, and all available PR discussion. Open external PR by `Aschenbath` on a public repository with MIT licensing declared in its pinned `pyproject.toml`. Tests ran on macOS arm64, CPython 3.13.13, pytest 9.2.0, appdirs 1.4.4, and more-itertools 11.2.1. The repository tox workflow also configures style, typing, metadata, and coverage checks. This review exercised the pytest suite and independent filesystem tests.
+
