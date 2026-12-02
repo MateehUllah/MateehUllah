@@ -26,5 +26,7 @@ Merged contributions to [Open Library](https://github.com/internetarchive/openli
 
 [Explore my pull requests →](https://github.com/pulls?q=is%3Apr+author%3AMateehUllah) &nbsp; · &nbsp; [Verified bug reports →](open-source/2026-11-bug-reports.md) &nbsp; · &nbsp; [Code reviews →](open-source/2026-11-code-reviews.md)
 
+[December contributions →](open-source/2026-12-contributions.md)
+
 <br />
 <sub>Python &nbsp; / &nbsp; FastAPI &nbsp; / &nbsp; Django &nbsp; / &nbsp; PostgreSQL &nbsp; / &nbsp; Redis &nbsp; / &nbsp; Docker</sub>

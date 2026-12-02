@@ -115,3 +115,13 @@ Six additional dictionary, chain, and functools.partial cases reproduce TypeErro
 
 Scope: Independent read-only review of immutable base/head blobs, added tests, public reviews and comments. CPython 3.13.13 macOS arm64, pytest 9.2.0, coverage 7.18.0, typing_extensions 4.15.0. Default unit and doctest targets with project exclusions. Other Python versions, mypy snapshots, lint, packaging and documentation builds outside scope. Initial PYTHONPATH-only suite attempts lost typing_extensions in subprocesses. Final suites used a private venv with dependency loaded via .pth. The investigation used read-only access before publication.
 
+## Review: grantjenks/python-sortedcontainers #271
+
+[Preserve custom ordering in set operations on SortedDict views](https://github.com/grantjenks/python-sortedcontainers/pull/271#pullrequestreview-6167627727)
+
+Published on December 3, 2026 (2026-12-03T10:08:50Z). Reviewed commit: 57db29f1a1ad3ba6b82431edc4f3667a9abb68bf.
+
+364 tests and doctests passed. All 64 independent algebra cases matched the type, membership, and key-order oracles at head. At base, 18 operations raised `TypeError` and 16 successful operations used a different order than the mapping's key. Both revisions retained the tested invalid-operand and empty-result behavior.
+
+Scope: Reviewed both changed files, all available PR discussion, and the repository contribution guide. Open external PR by `sixty-66` on the public Apache-2.0 repository. Tests ran on macOS arm64, CPython 3.13.13, and pytest 9.2.0. The suite used pinned package and test files plus the repository documentation doctests available in the selected files.
+
