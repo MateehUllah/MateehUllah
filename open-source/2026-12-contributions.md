@@ -95,3 +95,13 @@ Published on December 3, 2026 (2026-12-03T10:08:38Z). Reviewed commit: 295a9e155
 
 Scope: Independent read-only review of immutable base/head blobs, added tests, public reviews and comments. CPython 3.13.13 macOS arm64, pytest 9.2.0, coverage 7.18.0, typing_extensions 4.15.0. Default unit and doctest targets with project exclusions. Other Python versions, mypy snapshots, lint, packaging and documentation builds outside scope. Initial PYTHONPATH-only suite attempts lost typing_extensions in subprocesses. Final suites used a private venv with dependency loaded via .pth. The investigation used read-only access before publication.
 
+## Review: dgilland/pydash #514
+
+[Preserve fractional string precision in to_integer](https://github.com/dgilland/pydash/pull/514#pullrequestreview-6167625727)
+
+Published on December 3, 2026 (2026-12-03T10:08:42Z). Reviewed commit: 377aa73e834b0f9eacc0568148fc50059db04b87.
+
+610 Fraction-based checks pass on head vs 286 on base. Sixteen syntax/fallback and conversion protocol controls pass on both revisions. Head runtime suite passed 4,007 tests with 100% statement coverage.
+
+Scope: Independent read-only review of immutable base/head blobs, added tests, public reviews and comments. CPython 3.13.13 macOS arm64, pytest 9.2.0, coverage 7.18.0, typing_extensions 4.15.0. Default unit and doctest targets with project exclusions. Other Python versions, mypy snapshots, lint, packaging and documentation builds outside scope. Initial PYTHONPATH-only suite attempts lost typing_extensions in subprocesses. Final suites used a private venv with dependency loaded via .pth. The investigation used read-only access before publication.
+
