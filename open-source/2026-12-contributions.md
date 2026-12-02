@@ -105,3 +105,13 @@ Published on December 3, 2026 (2026-12-03T10:08:42Z). Reviewed commit: 377aa73e8
 
 Scope: Independent read-only review of immutable base/head blobs, added tests, public reviews and comments. CPython 3.13.13 macOS arm64, pytest 9.2.0, coverage 7.18.0, typing_extensions 4.15.0. Default unit and doctest targets with project exclusions. Other Python versions, mypy snapshots, lint, packaging and documentation builds outside scope. Initial PYTHONPATH-only suite attempts lost typing_extensions in subprocesses. Final suites used a private venv with dependency loaded via .pth. The investigation used read-only access before publication.
 
+## Review: dgilland/pydash #515
+
+[Respect positional callback slots in curry iteratees](https://github.com/dgilland/pydash/pull/515#pullrequestreview-6167626716)
+
+Published on December 3, 2026 (2026-12-03T10:08:46Z). Reviewed commit: b6fb1b6ded62f2cf065c2731cb7b80c7cda8ffda.
+
+Six additional dictionary, chain, and functools.partial cases reproduce TypeError on base and pass on head. Eight controls pass on both revisions. All 17 newly added tests and 3,998 head unit tests/doctests pass, with 100% statement coverage.
+
+Scope: Independent read-only review of immutable base/head blobs, added tests, public reviews and comments. CPython 3.13.13 macOS arm64, pytest 9.2.0, coverage 7.18.0, typing_extensions 4.15.0. Default unit and doctest targets with project exclusions. Other Python versions, mypy snapshots, lint, packaging and documentation builds outside scope. Initial PYTHONPATH-only suite attempts lost typing_extensions in subprocesses. Final suites used a private venv with dependency loaded via .pth. The investigation used read-only access before publication.
+
