@@ -99,3 +99,35 @@ print(tracemalloc.get_traced_memory()[1])
 
 The peak rose from 3,934,032 B on the base to 4,376,648 B here (+11%). Changing only this call to `dict.update(that, self.items())` brought it to 3,932,672 B and passed the same copy checks. On this fixture the item view took 2.66 ms per copy versus 2.05 ms here and 2.89 ms on the base. Would you consider the item view or document the speed and memory tradeoff?
 
+## Filesystem reviews
+
+### jaraco/path #280
+
+[Treat write_text newline separators as literal text](https://github.com/jaraco/path/pull/280#pullrequestreview-6271941508)
+
+Published on December 10, 2026 (`2026-12-10T00:53:04Z`). Reviewed commit: `6d3ac1a8b1db6e7093d10811e79521a92193ca33`.
+
+Base upstream suite 142 passed, 1 skipped; PR regression tests on base 8 failed, 8 passed; PR head suite 158 passed, 1 skipped; 99% coverage, Ruff lint and formatting passed; base probe 72/120 text cases passed, head probe 120/120 text cases passed. Platform skip was Path.startfile.
+
+Scope: Source-level pytest with doctests, statement coverage, Ruff lint and format, and independent probes on macOS 27.2.1 arm64, CPython 3.13.13, pytest 9.2.0, Ruff 0.17.6. Source blobs verified by hash. No install or full tox, checkdocs, typing, or Windows run. Credential-free process environment, scratch HOME and TMPDIR, network denied. Initial verification harness needed access to /dev/null and a pinned NEWS.rst fixture; fixed and full suites rerun. No introduced defect found for the supported str | None separator contract. Passing bytes to write_text was already unsupported on base despite stale prose in the docstring. Binary read/write round-trip passed on both.
+
+### jaraco/path #285
+
+[Preserve special mode bits when removing permissions](https://github.com/jaraco/path/pull/285#pullrequestreview-6271942128)
+
+Published on December 10, 2026 (`2026-12-10T00:53:09Z`). Reviewed commit: `ef14bb075f70a222a3e0ed1989d99067d7cee3e2`.
+
+Base upstream suite 142 passed, 1 skipped; PR regression tests on base 3 failed; PR head suite 145 passed, 1 skipped; 99% coverage, Ruff lint and formatting passed; base probe 14/112 exact matches to /bin/chmod, head probe 112/112 exact matches to /bin/chmod. Platform skip was Path.startfile.
+
+Scope: Source-level pytest with doctests, statement coverage, Ruff lint and format, and independent probes on macOS 27.2.1 arm64, CPython 3.13.13, pytest 9.2.0, Ruff 0.17.6. Source blobs verified by hash. No install or full tox, checkdocs, typing, or Windows run. Credential-free process environment, scratch HOME and TMPDIR, network denied. Initial verification harness needed access to /dev/null and a pinned NEWS.rst fixture; fixed and full suites rerun. No introduced defect found. The initial local sandbox stripped setuid/setgid at setup. A trusted os-only fixture verified that explicitly allowing mode-bit writes inside task-owned test temporary paths resolved this while maintaining network and user-home restrictions. Compared exact stat.S_IMODE results against the installed chmod utility. All changed modes used empty scratch files or scratch directories.
+
+### jaraco/path #286
+
+[Raise ValueError consistently for invalid walk error handlers](https://github.com/jaraco/path/pull/286#pullrequestreview-6271942773)
+
+Published on December 10, 2026 (`2026-12-10T00:53:13Z`). Reviewed commit: `3a5e3127e764860a2db21cbf7db3ec34834f98c2`.
+
+Base upstream suite 142 passed, 1 skipped; PR regression tests on base 8 failed, 1 passed; PR head suite 150 passed, 1 skipped; 99% coverage, Ruff lint and formatting passed; base probe 36/60 invalid input cases raised ValueError on iteration, head probe 60/60 invalid input cases raised ValueError on iteration. Platform skip was Path.startfile.
+
+Scope: Source-level pytest with doctests, statement coverage, Ruff lint and format, and independent probes on macOS 27.2.1 arm64, CPython 3.13.13, pytest 9.2.0, Ruff 0.17.6. Source blobs verified by hash. No install or full tox, checkdocs, typing, or Windows run. Credential-free process environment, scratch HOME and TMPDIR, network denied. Initial verification harness needed access to /dev/null and a pinned NEWS.rst fixture; fixed and full suites rerun. No introduced defect found. Callable acceptance and deferred traversal behavior verified for all three public methods. Private aliases covered included __dict__ and __module__ in addition to the submitted regressions.
+
