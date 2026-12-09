@@ -25,3 +25,9 @@ One pull request and nine COMMENT code reviews were performed and published on *
 
 The change includes regression tests and an Unreleased changelog entry. PR head: `ca522d8ff422078ccedc56f8144ca27af6e93b52`.
 
+### Padding validation
+
+The six huge-width regression cases failed with `OverflowError` before the fix. After the change, **4,162 runtime tests and doctests** pass with **100% statement coverage** on CPython 3.13. Changed-file Ruff lint and formatting checks pass. Optional mypy snapshots were excluded from the runtime run. Independent patch review checked output and compatibility separately before publication; its report and logs are retained in the contribution audit.
+
+All five Python 3.10–3.14 jobs in the [GitHub CI run](https://github.com/dgilland/pydash/actions/runs/50392643549) passed, and Coveralls reported 100%. CI success is not a merge claim. Source and tests were fetched as selected immutable files; no repository was cloned.
+
