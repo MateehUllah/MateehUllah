@@ -125,3 +125,7 @@ Published on December 3, 2026 (2026-12-03T10:08:50Z). Reviewed commit: 57db29f1a
 
 Scope: Reviewed both changed files, all available PR discussion, and the repository contribution guide. Open external PR by `sixty-66` on the public Apache-2.0 repository. Tests ran on macOS arm64, CPython 3.13.13, and pytest 9.2.0. The suite used pinned package and test files plus the repository documentation doctests available in the selected files.
 
+
+## Additional December contributions
+
+[December 10: one PR and nine code reviews](2026-12-10-contributions.md), including test results, review findings, and an explicit history note.

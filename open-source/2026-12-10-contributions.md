@@ -131,3 +131,35 @@ Base upstream suite 142 passed, 1 skipped; PR regression tests on base 8 failed,
 
 Scope: Source-level pytest with doctests, statement coverage, Ruff lint and format, and independent probes on macOS 27.2.1 arm64, CPython 3.13.13, pytest 9.2.0, Ruff 0.17.6. Source blobs verified by hash. No install or full tox, checkdocs, typing, or Windows run. Credential-free process environment, scratch HOME and TMPDIR, network denied. Initial verification harness needed access to /dev/null and a pinned NEWS.rst fixture; fixed and full suites rerun. No introduced defect found. Callable acceptance and deferred traversal behavior verified for all three public methods. Private aliases covered included __dict__ and __module__ in addition to the submitted regressions.
 
+## Iteration and string reviews
+
+### mahmoud/boltons #869
+
+[Stop finite day ranges after out-of-range overshoots](https://github.com/mahmoud/boltons/pull/869#pullrequestreview-6271939058)
+
+Published on December 10, 2026 (`2026-12-10T00:52:48Z`). Reviewed commit: `f8ac5eff95eabfae3b417e481e51e57fdcf37052`.
+
+24 base and 56 head focused tests/doctests passed. The head matched an independent integer oracle in 6,288 date and 1,800 datetime cases. Base raised OverflowError in 784 date and 534 datetime cases. Normal forward/reverse month stepping, stationary steps and unbounded overflow matched baseline.
+
+Scope: Exact base/head timeutils tests and module doctests plus independent bounded ordinal and microsecond grids, CPython 3.13.13. Same fixed timezone on paired aware datetimes. The package-wide suite and combined #688 patch were not run.
+
+### dgilland/pydash #521
+
+[Return False from includes for a target that cannot be in a string](https://github.com/dgilland/pydash/pull/521#pullrequestreview-6271943577)
+
+Published on December 10, 2026 (`2026-12-10T00:53:18Z`). Reviewed commit: `fa9a0eed33dea2a05f0533cc6830148e25726ea5`.
+
+CPython 3.13.13 macOS arm64, base 4,064 and head 4,071 passed, 100% statement coverage on both. 406-case independent matrix confirms the 63 intended behavior changes and 343 native controls.
+
+Scope: Reviewed all three API-supplied diff entries and the PR discussion, plus membership docs and offset handling. Runtime tests and source doctests on CPython 3.13.13 only. Type-checker tests, lint, packaging, and other runtimes were outside this run. Matrix exercises plain strings, str subclasses, bytes, bytearray, memoryview, mappings, deque, lists, tuples and a sliceable custom sequence.
+
+### dgilland/pydash #522
+
+[Keep quoted greater-than signs inside tags in strip_tags](https://github.com/dgilland/pydash/pull/522#pullrequestreview-6271944161)
+
+Published on December 10, 2026 (`2026-12-10T00:53:22Z`). Reviewed commit: `379057c4c1a32af7ccddc3462e5cad41433f9af0`.
+
+CPython 3.13.13 macOS arm64, base 4,064 and head 4,067 passed, 100% statement coverage on both. 583 well-formed HTML fragments match the independent parser oracle at head, versus 150 at base.
+
+Scope: Reviewed all four API-supplied diff entries and the PR discussion, plus the strip_tags docstring and regular expression. Runtime tests and source doctests on CPython 3.13.13 only. Type-checker tests, lint, packaging, and other runtimes were outside this run. The parser oracle covers well-formed markup. Malformed markup recovery and timing were outside this run.
+
