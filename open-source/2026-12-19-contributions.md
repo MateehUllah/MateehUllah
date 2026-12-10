@@ -31,3 +31,17 @@ The six huge-width regression cases failed with `OverflowError` before the fix. 
 
 All five Python 3.10–3.14 jobs in the [GitHub CI run](https://github.com/dgilland/pydash/actions/runs/50392643549) passed, and Coveralls reported 100%. CI success is not a merge claim. Source and tests were fetched as selected immutable files; no repository was cloned.
 
+## Review: mahmoud/boltons #894
+
+[Guard OrderedMultiDict representations against recursive values](https://github.com/mahmoud/boltons/pull/894#pullrequestreview-6418383814)
+
+Reviewed commit: `03053b839f75212fc0902929b021f71e949be455`. Published UTC: `2026-12-18T21:30:08Z` (December 19 in Karachi).
+
+Reviewed `03053b839f75212fc0902929b021f71e949be455` against `d31d821` on CPython 3.13.13. The dictutils tests and module doctests pass: 58 passed.
+
+Separate probes reproduced base `RecursionError`s for cycles through a user-defined object's `__repr__`, mixed OrderedMultiDict/FastIterOrderedMultiDict cycles, and the downstream QueryParamDict subclass. Each terminates correctly on this head. I also checked concurrent representations of the same acyclic mapping from two threads, recovery after a child raises `KeyboardInterrupt`, and collection of 200 cyclic mappings after representation. Those controls passed, with full output in both threads and no guard retaining the collected objects.
+
+No blocking issue found in this focused review. These are local checks, not a full-suite or hosted-CI claim.
+
+AI assistance: OpenAI Codex (GPT-6) inspected the changes, wrote and ran the extra probes, and drafted this review. Original user prompt: "Please do 10 open source contribution for today also for past 10 days pleae do 2 2 commit daily."
+
