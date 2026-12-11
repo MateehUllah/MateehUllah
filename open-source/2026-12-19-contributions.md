@@ -65,3 +65,9 @@ No blocking issue found in this focused review. These are local checks, not a fu
 
 AI assistance: OpenAI Codex (GPT-6) inspected the changes, wrote and ran the extra probes, and drafted this review. Original user prompt: "Please do 10 open source contribution for today also for past 10 days pleae do 2 2 commit daily."
 
+### Validation and scope
+
+Focused tests plus module doctests: 95 passed on both base and head. Separate 1,210-check probe passed: 1,170 finite slicing-oracle checks, 16 infinite-source prefix checks, 24 invalid-dimension checks. No new blocking issue found in scope.
+
+Review preparation used read-only access before publication; no approval was submitted. Inspected every PR diff, current-master contribution/AI template and architecture guidance, all current PR comments/reviews, and linked issue where applicable. Tested only selected blob-verified immutable files, tests/test_iterutils.py and boltons/iterutils.py doctests, plus separate probes. CPython 3.13.13 on macOS, deny-network sandbox, allowlisted environment and scratch HOME/TMPDIR. No full repository checkout, full-suite, CI or production-use claim.
+
