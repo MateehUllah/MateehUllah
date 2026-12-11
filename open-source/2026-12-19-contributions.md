@@ -51,3 +51,17 @@ Focused base tests plus module doctests: 48 passed; head: 58 passed. Separate cu
 
 Review preparation used read-only access before publication; no approval was submitted. Inspected every PR diff, current-master contribution/AI template and architecture guidance, all current PR comments/reviews, and linked issue where applicable. Tested only selected blob-verified immutable files, tests/test_dictutils.py and boltons/dictutils.py doctests, plus separate probes. CPython 3.13.13 on macOS, deny-network sandbox, allowlisted environment and scratch HOME/TMPDIR. No full repository checkout, full-suite, CI or production-use claim.
 
+## Review: mahmoud/boltons #898
+
+[iterutils: raise ValueError for windowed() with zero or negative size](https://github.com/mahmoud/boltons/pull/898#pullrequestreview-6418384832)
+
+Reviewed commit: `970d2ae12fe05851e28cae89282b44c259f6d501`. Published UTC: `2026-12-18T21:30:13Z` (December 19 in Karachi).
+
+Reviewed `970d2ae12fe05851e28cae89282b44c259f6d501` against `d31d821` on CPython 3.13.13. The iterutils tests and module doctests pass: 95 passed.
+
+A separate slicing oracle checked 1,170 cases across source lengths 0–12, window sizes 1–15, one-shot inputs, custom `__index__` size objects and both padding modes. It preserved output values, the fill object's identity and the documented filled-window count. Another 16 checks took bounded prefixes of infinite sources. Twenty-four invalid-size checks covered both entry points and padding modes: the head consistently raises the specific `ValueError` before touching the source, while the base accepts zero and gives the generic tee error for negatives.
+
+No blocking issue found in this focused review. These are local checks, not a full-suite or hosted-CI claim.
+
+AI assistance: OpenAI Codex (GPT-6) inspected the changes, wrote and ran the extra probes, and drafted this review. Original user prompt: "Please do 10 open source contribution for today also for past 10 days pleae do 2 2 commit daily."
+
