@@ -101,3 +101,9 @@ copy.copy(x)
 
 Python leaves `__tag` unmangled when the class name contains only underscores, but this branch looks for `___tag`. Could the mangling condition also require `cls.__name__.strip('_')` to be nonempty? That guard restored the copy and retained independent item storage in a local probe. This is a narrow, nonblocking subclass edge case.
 
+### Validation and scope
+
+Focused base suite: 30 passed; head suite: 43 passed. All 40 base state-machine scenarios diverged; all 6,000 head mutation steps matched a separate ordered-list oracle. Verified one introduced low-priority private-slot subclass KeyError with a minimal base/head repro and an in-memory guard experiment.
+
+Review preparation used read-only access before publication; no approval was submitted. Inspected every PR diff, current-master contribution/AI template and architecture guidance, all current PR comments/reviews, and linked issue where applicable. Tested only selected blob-verified immutable files, tests/test_setutils.py and boltons/setutils.py doctests, plus separate probes. CPython 3.13.13 on macOS, deny-network sandbox, allowlisted environment and scratch HOME/TMPDIR. No full repository checkout, full-suite, CI or production-use claim.
+
