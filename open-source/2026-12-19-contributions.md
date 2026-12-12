@@ -71,3 +71,33 @@ Focused tests plus module doctests: 95 passed on both base and head. Separate 1,
 
 Review preparation used read-only access before publication; no approval was submitted. Inspected every PR diff, current-master contribution/AI template and architecture guidance, all current PR comments/reviews, and linked issue where applicable. Tested only selected blob-verified immutable files, tests/test_iterutils.py and boltons/iterutils.py doctests, plus separate probes. CPython 3.13.13 on macOS, deny-network sandbox, allowlisted environment and scratch HOME/TMPDIR. No full repository checkout, full-suite, CI or production-use claim.
 
+## Review: mahmoud/boltons #902
+
+[Fix IndexedSet shallow copies sharing mutable storage](https://github.com/mahmoud/boltons/pull/902#pullrequestreview-6418385825)
+
+Reviewed commit: `497919b615e68278379cc4c0072ea7b6c24eef28`. Published UTC: `2026-12-18T21:30:18Z` (December 19 in Karachi).
+
+Reviewed `497919b615e68278379cc4c0072ea7b6c24eef28` against `d31d821` on CPython 3.13.13.
+
+The setutils tests and module doctests pass: 43 passed. A separate ordered-list oracle exercised 40 seeded scenarios, each with 150 mutations spread across the original and two shallow copies. All 6,000 head steps preserved membership, order, indexing, reverse iteration and slices; all 40 scenarios exposed shared-storage corruption on the base. This includes disjoint deletion intervals, adjacent removals, bulk differences, updates, sorting and reversing. Extra slot checks covered a string-valued `__slots__`, duplicate slot names across the MRO, unset slots and shallow metadata identity.
+
+The main storage-isolation change held up in those checks. I found one narrow subclass regression in the private-slot mangling logic, detailed inline. These are local focused checks, not a full-suite or hosted-CI claim.
+
+AI assistance: OpenAI Codex (GPT-6) inspected the changes, wrote and ran the extra probes, and drafted this review. Original user prompt: "Please do 10 open source contribution for today also for past 10 days pleae do 2 2 commit daily."
+
+Reported inline:
+
+[P3] Preserve Python's no-mangling rule for all-underscore class names
+
+This now raises `KeyError('___tag')` for a valid subclass that `copy.copy` could previously copy:
+
+```python
+class ___(IndexedSet):
+    __slots__ = '__tag'
+x = ___([1, 2])
+x.__tag = object()
+copy.copy(x)
+```
+
+Python leaves `__tag` unmangled when the class name contains only underscores, but this branch looks for `___tag`. Could the mangling condition also require `cls.__name__.strip('_')` to be nonempty? That guard restored the copy and retained independent item storage in a local probe. This is a narrow, nonblocking subclass edge case.
+
