@@ -107,3 +107,15 @@ Focused base suite: 30 passed; head suite: 43 passed. All 40 base state-machine 
 
 Review preparation used read-only access before publication; no approval was submitted. Inspected every PR diff, current-master contribution/AI template and architecture guidance, all current PR comments/reviews, and linked issue where applicable. Tested only selected blob-verified immutable files, tests/test_setutils.py and boltons/setutils.py doctests, plus separate probes. CPython 3.13.13 on macOS, deny-network sandbox, allowlisted environment and scratch HOME/TMPDIR. No full repository checkout, full-suite, CI or production-use claim.
 
+## Review: Suor/funcy #246
+
+[Cache cached_property under its assigned attribute name](https://github.com/Suor/funcy/pull/246#pullrequestreview-6418386987)
+
+Reviewed commit: `1dc460f5c8868db9f7b5b2a75edd9af80c7b4f4d`. Published UTC: `2026-12-18T21:30:24Z` (December 19 in Karachi).
+
+Reviewed with Codex assistance at `1dc460f` on CPython 3.13.
+
+An additional benefit is that a renamed descriptor no longer overwrites the original compute method in the instance dictionary. I verified this with name-mangled aliases and falsey cached values. Inherited aliases retain separate per-instance caches; mutable properties still support assignment/deletion, readonly properties reject both, and a raising getter leaves no partial cache. Dynamic attachment under the function's name keeps the fallback behavior.
+
+The runtime suite, descriptor probes, and targeted mypy/stubtest checks pass. The new stub members preserve generic return types and reject invalid `__set_name__` arguments. I found no correctness issue in the reviewed scope.
+
