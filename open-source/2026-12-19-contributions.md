@@ -119,3 +119,9 @@ An additional benefit is that a renamed descriptor no longer overwrites the orig
 
 The runtime suite, descriptor probes, and targeted mypy/stubtest checks pass. The new stub members preserve generic return types and reject invalid `__set_name__` arguments. I found no correctness issue in the reviewed scope.
 
+### Validation and scope
+
+No verified correctness finding. Common base and exact head runtime suites and independent descriptor lifecycle probes pass. Targeted mypy 2.4.1 generic/contract checks and objects-module stubtest pass. An initial direct stubtest invocation attempted a denied source cache write; a scratch-only cache config resolved the harness limitation without modifying sources.
+
+Review preparation used read-only access before publication. Current default-branch AGENTS.md, CONTRIBUTING.md and relevant typing guidance read before execution. Complete PR patches, current discussions/reviews and related issue discussions inspected; prior MateehUllah reviews searched. Individually fetched immutable selected runtime, test and supporting files verified against Git blob SHA-1 and recorded with SHA-256. Full runtime suite on the shared exact base and this exact head under CPython 3.13.13, pytest 7.4.3/whatever 0.7; independent boundary/protocol probes on both sides; local counterbalanced performance comparison. Execution credential-free with scratch HOME/TMPDIR and network/real-home/source-write denial. No claim about other Python versions or production workloads; no remote writes occurred during investigation. Targeted mypy 2.4.1 valid/invalid descriptor contract checks and objects-only stubtest run on both sides; other type checkers and full type suite not run.
+
