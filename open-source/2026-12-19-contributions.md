@@ -145,3 +145,15 @@ No verified correctness finding. Common base and exact head runtime suites pass;
 
 Review preparation used read-only access before publication. Current default-branch AGENTS.md, CONTRIBUTING.md and relevant typing guidance read before execution. Complete PR patches, current discussions/reviews and related issue discussions inspected; prior MateehUllah reviews searched. Individually fetched immutable selected runtime, test and supporting files verified against Git blob SHA-1 and recorded with SHA-256. Full runtime suite on the shared exact base and this exact head under CPython 3.13.13, pytest 7.4.3/whatever 0.7; independent boundary/protocol probes on both sides; local counterbalanced performance comparison. Execution credential-free with scratch HOME/TMPDIR and network/real-home/source-write denial. No claim about other Python versions or production workloads; no remote writes occurred during investigation.
 
+## Review: Suor/funcy #248
+
+[Raise ValueError for retry() with non-positive tries](https://github.com/Suor/funcy/pull/248#pullrequestreview-6418389172)
+
+Reviewed commit: `b46b7d4a55c06d39eb3cd05d59708d632016118e`. Published UTC: `2026-12-18T21:30:34Z` (December 19 in Karachi).
+
+Reviewed with Codex assistance at `b46b7d4` on CPython 3.13.
+
+I reproduced the silent no-op on the base, then checked boundaries beyond the added regression: invalid budgets raise before consuming an `errors` iterable or running the filter/backoff callbacks. With positive budgets, argument forwarding, return identity, the original final exception, and sleeping only between attempts are preserved. In particular, `errors=ValueError` does not catch the validation error and retry it.
+
+The runtime suite and independent boundary probes pass. I found no correctness issue in this change.
+
