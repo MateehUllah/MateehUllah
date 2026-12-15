@@ -157,3 +157,9 @@ I reproduced the silent no-op on the base, then checked boundaries beyond the ad
 
 The runtime suite and independent boundary probes pass. I found no correctness issue in this change.
 
+### Validation and scope
+
+No verified correctness finding. Common base and exact head runtime suites pass; independent no-side-effect/positive-budget/exception-boundary probes pass. Local positive-first-attempt microbenchmark median 329.35 ns base, 345.75 ns head.
+
+Review preparation used read-only access before publication. Current default-branch AGENTS.md, CONTRIBUTING.md and relevant typing guidance read before execution. Complete PR patches, current discussions/reviews and related issue discussions inspected; prior MateehUllah reviews searched. Individually fetched immutable selected runtime, test and supporting files verified against Git blob SHA-1 and recorded with SHA-256. Full runtime suite on the shared exact base and this exact head under CPython 3.13.13, pytest 7.4.3/whatever 0.7; independent boundary/protocol probes on both sides; local counterbalanced performance comparison. Execution credential-free with scratch HOME/TMPDIR and network/real-home/source-write denial. No claim about other Python versions or production workloads; no remote writes occurred during investigation.
+
