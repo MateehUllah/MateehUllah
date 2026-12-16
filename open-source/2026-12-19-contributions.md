@@ -163,3 +163,13 @@ No verified correctness finding. Common base and exact head runtime suites pass;
 
 Review preparation used read-only access before publication. Current default-branch AGENTS.md, CONTRIBUTING.md and relevant typing guidance read before execution. Complete PR patches, current discussions/reviews and related issue discussions inspected; prior MateehUllah reviews searched. Individually fetched immutable selected runtime, test and supporting files verified against Git blob SHA-1 and recorded with SHA-256. Full runtime suite on the shared exact base and this exact head under CPython 3.13.13, pytest 7.4.3/whatever 0.7; independent boundary/protocol probes on both sides; local counterbalanced performance comparison. Execution credential-free with scratch HOME/TMPDIR and network/real-home/source-write denial. No claim about other Python versions or production workloads; no remote writes occurred during investigation.
 
+## Review: grantjenks/python-sortedcontainers #278
+
+[Limit SortedKeyList.index comparisons to the requested slice](https://github.com/grantjenks/python-sortedcontainers/pull/278#pullrequestreview-6418390737)
+
+Reviewed commit: `233b9a461f1d2c53f5f0f3abb1ab48da804ae1fd`. Published UTC: `2026-12-18T21:30:42Z` (December 19 in Karachi).
+
+Codex-assisted verification of `233b9a46` on CPython 3.13: 34,680 checks against `list.index` agreed across negative, oversized, empty and reversed bounds, multiple key groups, equal-but-distinct values and load factors 4, 7, 31 and 1000. Separate equality guards that raise on excluded positions passed for both hits and misses across block boundaries; a key-function spy also confirmed one query-key evaluation.
+
+The source/test/docs suite passed: 368 tests versus 366 on the exact base, where both added regressions fail. This verifies the bounded-equality behavior; it does not resolve the cold-miss indexing concern already raised in the existing review.
+
