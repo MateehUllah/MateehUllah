@@ -173,3 +173,9 @@ Codex-assisted verification of `233b9a46` on CPython 3.13: 34,680 checks against
 
 The source/test/docs suite passed: 368 tests versus 366 on the exact base, where both added regressions fail. This verifies the bounded-equality behavior; it does not resolve the cold-miss indexing concern already raised in the existing review.
 
+### Validation and scope
+
+Head source/test/docs suite: 368 passed; exact base: 366 passed. Independent oracles: 12 passed (11 behavior tests plus sandbox contract), versus 7 failures and 5 passes on base. Both author regressions fail on base. Slice oracle checks 34,680 lookups; comparison guards and query-key protocol pass. Changed-file formatting passes. Source Ruff check reports five B905 diagnostics also present on exact base. Existing bot finding about absent-key positional-index construction was read and excluded from new findings; no additional introduced finding identified.
+
+Read-only review of both changed files at exact head/base, complete PR discussion/reviews and issue #277, key bisection and islice implementation, and default-branch policy scan. Selected immutable source/test/docs API snapshots with verified Git blob SHAs; no clone/install. Tests run network-denied, credential-free with scratch HOME/TMPDIR. Focus: normalized slice/key-range intersection, equality-call boundaries, multiple key groups, partitions, list.index oracle, query-key evaluation and comparison protocol. Known absent-key positional-index performance finding was not duplicated; this correctness verification does not resolve it. CPython 3.13.13 only; no cross-version CI, package build, Sphinx build or performance benchmark.
+
