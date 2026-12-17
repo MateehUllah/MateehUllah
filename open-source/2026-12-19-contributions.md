@@ -189,3 +189,9 @@ Codex-assisted verification of `64dbe1bc` on CPython 3.13: 6,498 comparison outc
 
 The source/test/docs suite passed: 367 tests versus 366 on the exact base. The added regression and independent shared-identity checks fail on that base. No additional correctness issue found in this scope.
 
+### Validation and scope
+
+Head source/test/docs suite: 367 passed; exact base: 366 passed. Independent oracles: 5 passed (4 behavior tests plus sandbox contract), versus 4 behavior failures and 1 sandbox pass on base. Author regression fails on base. Comparison matrix checks 6,498 outcomes including matching exceptions, plus unkeyed/keyed shared-identity probes. Changed-file formatting passes. Source Ruff check reports five B905 diagnostics also present on exact base. No new introduced finding identified.
+
+Read-only review of both changed files at exact head/base, complete PR discussion/reviews, comparator factory and default-branch policy scan. Selected immutable source/test/docs API snapshots with verified Git blob SHAs; no clone/install. Tests run network-denied, credential-free with scratch HOME/TMPDIR. Focus: six lexicographic comparators, shared/distinct identities, NaN, equality traps, lengths, Sequence peers, plain SortedList inheritance and unsupported operand NotImplemented. CPython 3.13.13 only; no cross-version CI, package build, Sphinx build or performance benchmark.
+
