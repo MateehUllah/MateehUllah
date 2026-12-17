@@ -179,3 +179,13 @@ Head source/test/docs suite: 368 passed; exact base: 366 passed. Independent ora
 
 Read-only review of both changed files at exact head/base, complete PR discussion/reviews and issue #277, key bisection and islice implementation, and default-branch policy scan. Selected immutable source/test/docs API snapshots with verified Git blob SHAs; no clone/install. Tests run network-denied, credential-free with scratch HOME/TMPDIR. Focus: normalized slice/key-range intersection, equality-call boundaries, multiple key groups, partitions, list.index oracle, query-key evaluation and comparison protocol. Known absent-key positional-index performance finding was not duplicated; this correctness verification does not resolve it. CPython 3.13.13 only; no cross-version CI, package build, Sphinx build or performance benchmark.
 
+## Review: grantjenks/python-sortedcontainers #281
+
+[Skip identical elements in SortedList comparisons](https://github.com/grantjenks/python-sortedcontainers/pull/281#pullrequestreview-6418391743)
+
+Reviewed commit: `64dbe1bc2d044d432b8c437fffbf53f19ee7dc8e`. Published UTC: `2026-12-18T21:30:47Z` (December 19 in Karachi).
+
+Codex-assisted verification of `64dbe1bc` on CPython 3.13: 6,498 comparison outcomes matched Python lists across all six operators with list, tuple and keyed-list peers. The matrix covered shared versus distinct NaNs, unequal lengths, equal-but-distinct objects, and shared objects whose equality methods raise if called on themselves. Separate checks also covered the inherited plain `SortedList` comparisons at load factors 4, 7 and 1000.
+
+The source/test/docs suite passed: 367 tests versus 366 on the exact base. The added regression and independent shared-identity checks fail on that base. No additional correctness issue found in this scope.
+
