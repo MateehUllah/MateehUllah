@@ -205,3 +205,9 @@ Codex-assisted verification of `8fc7f258` on CPython 3.13 found the fix also cov
 
 The source/test/docs suite passed: 368 tests versus 366 on the exact base. Both added regressions fail on that base. No additional correctness issue found in this scope.
 
+### Validation and scope
+
+Head source/test/docs suite: 368 passed; exact base: 366 passed. Independent oracles: 10 passed (9 behavior tests plus sandbox contract), versus 9 behavior failures and 1 sandbox pass on base. Both author regressions fail on base. 1,400 list and 1,800 set state-machine steps; shared/distinct NaN block probe passes. Changed-file formatting passes. Source Ruff check reports five B905 diagnostics also present on exact base. No new introduced finding identified.
+
+Read-only review of all 3 changed files at exact head/base, complete PR discussion/reviews, source docs and default-branch policy scan. Selected immutable source/test/docs API snapshots with verified Git blob SHAs; no clone/install. Tests run network-denied, credential-free with scratch HOME/TMPDIR. Focus: identity-before-equality in all five keyed-list searches, equal distinct objects, nonreflexive objects with ordered ordinary keys, cross-block deletion, set consistency and small difference_update. Does not extend support to non-totally-ordered keys. CPython 3.13.13 only; no cross-version CI, package build, Sphinx build or performance benchmark.
+
