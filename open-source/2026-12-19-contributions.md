@@ -195,3 +195,13 @@ Head source/test/docs suite: 367 passed; exact base: 366 passed. Independent ora
 
 Read-only review of both changed files at exact head/base, complete PR discussion/reviews, comparator factory and default-branch policy scan. Selected immutable source/test/docs API snapshots with verified Git blob SHAs; no clone/install. Tests run network-denied, credential-free with scratch HOME/TMPDIR. Focus: six lexicographic comparators, shared/distinct identities, NaN, equality traps, lengths, Sequence peers, plain SortedList inheritance and unsupported operand NotImplemented. CPython 3.13.13 only; no cross-version CI, package build, Sphinx build or performance benchmark.
 
+## Review: grantjenks/python-sortedcontainers #283
+
+[Keep keyed set removal consistent for nonreflexive values](https://github.com/grantjenks/python-sortedcontainers/pull/283#pullrequestreview-6418392735)
+
+Reviewed commit: `8fc7f258b5e66aab46e074930064c869e0107a56`. Published UTC: `2026-12-18T21:30:52Z` (December 19 in Karachi).
+
+Codex-assisted verification of `8fc7f258` on CPython 3.13 found the fix also covers the small-batch `SortedSet.difference_update([value])` path, which delegates to `discard`. Independent list/set oracles exercised 3,200 mutation steps at load factors 4, 7, 16 and 1000, checking identity survivors, equal-but-distinct values, repeated nonreflexive references, block merges, and agreement between `_set` and `_list` after each operation. A separate two-NaN case crossed multiple blocks without conflating the distinct objects.
+
+The source/test/docs suite passed: 368 tests versus 366 on the exact base. Both added regressions fail on that base. No additional correctness issue found in this scope.
+
